@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} - Блог-платформа{% endblock %}
+
+{% block content %}
+<div class="card">
+    {% if post.image_url %}
+    <img src="{{ post.image_url }}" class="card-img-top" alt="{{ post.title }}">
+    {% endif %}
+    <div class="card-body">
+        <h1 class="card-title">{{ post.title }}</h1>
+        <p class="card-text">{{ post.content|safe }}</p>
+        <p class="text-muted">
+            <small>Создан: {{ post.created_at.strftime('%d.%m.%Y %H:%M') }}</small>
+        </p>
+        <div class="d-flex gap-2 mt-4">
+            <a href="{{ url_for('main.index') }}" class="btn btn-secondary">Назад</a>
+            <a href="{{ url_for('main.edit_post', id=post.id) }}" class="btn btn-primary">Редактировать</a>
+            <a href="{{ url_for('main.delete_post', id=post.id) }}" class="btn btn-danger">Удалить</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
